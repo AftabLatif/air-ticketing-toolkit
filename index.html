@@ -88,7 +88,7 @@ footer a:hover{text-decoration:underline}
 .partners .row{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
 .partners a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:12px 10px;border-radius:11px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy))}
 .partners a.wa2{background:linear-gradient(135deg,var(--green),var(--green2))}
-.searchnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+.airlines{margin-top:12px}.airlines b{color:var(--navy)}.airlines .row a{flex:1 1 118px;background:#fff;color:var(--navy);border:1.5px solid #bcd8fb;font-size:13.5px;padding:9px 6px}.searchnote{font-size:12.5px;color:var(--muted);margin-top:10px}
 @media(max-width:760px){.sgrid{grid-template-columns:1fr 44px 1fr}.sgrid .datecell{grid-column:span 1}.sgrid2{grid-template-columns:1fr 1fr}.searchbtn{grid-column:span 2}}
 footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;line-height:1.6}
 </style>
@@ -127,12 +127,12 @@ footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;l
 <option value="KUL" label="Kuala Lumpur, Malaysia"></option><option value="BKK" label="Bangkok, Thailand"></option><option value="DEL" label="Delhi, India"></option>
 </datalist>
 <div class="sgrid2">
-<div><label for="passengers">Passengers</label><select id="passengers"><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option></select></div>
+<div><label for="passengers">Passengers</label><select id="passengers" onchange="syncFarePax()"><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option></select></div>
 <div><label for="cabinClass">Cabin class</label><select id="cabinClass"><option value="economy">Economy</option><option value="premiumeconomy">Premium economy</option><option value="business">Business</option><option value="first">First</option></select></div>
 <button type="button" class="searchbtn" onclick="searchFlights()">Search flights →</button>
 </div>
 <div class="partners" id="partnerResults" aria-live="polite"></div>
-<p class="searchnote">Prices and results open on partner sites (Skyscanner, Google Flights, Kayak). This page does not invent fares — always confirm the final fare, baggage and refund rules before booking, or ask SA Travel &amp; Visa Consultancy on WhatsApp.</p>
+<p class="searchnote">See all available flights and live fares on partner sites (Skyscanner, Google Flights, Kayak). This page does not invent fares — always confirm the final fare, baggage and refund rules before booking, or ask SA Travel &amp; Visa Consultancy on WhatsApp.</p>
 </div>
 <div class="cta">
 <a class="primary" href="#fare">Calculate a Fare</a>
@@ -168,14 +168,16 @@ footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;l
 <section class="card" id="fare">
 <div class="label">Tool 02 · Pricing</div>
 <h2>Fare Calculator</h2>
-<p class="sub">Type your own numbers. Final customer price = base fare + tax − commission + profit. No fares are invented by this tool.</p>
+<p class="sub">Type your own numbers from any airline or partner site. Total = (per-person fare + taxes/fees + baggage fee) × passengers − commission + service fee. No fares are invented by this tool.</p>
 <div class="grid">
 <div><label for="currency">Currency code (e.g. USD, PKR, SAR, GBP)</label><input id="currency" value="USD" maxlength="6"></div>
 <div><label for="route">Route / ticket note (optional)</label><input id="route" placeholder="e.g. Lahore to Dubai return"></div>
-<div><label for="base">Base fare</label><input id="base" type="number" min="0" step="any" placeholder="0"></div>
-<div><label for="tax">Taxes &amp; fees</label><input id="tax" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="base">Fare per person</label><input id="base" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="tax">Taxes &amp; fees per person</label><input id="tax" type="number" min="0" step="any" placeholder="0"></div>
 <div><label for="commission">Commission % (on base fare)</label><input id="commission" type="number" min="0" step="any" placeholder="0"></div>
-<div><label for="profit">Your profit / service fee</label><input id="profit" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="baggageFee">Extra baggage fee per person</label><input id="baggageFee" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="farePax">Passengers</label><input id="farePax" type="number" min="1" max="9" step="1" value="1"></div>
+<div><label for="profit">Your profit / service fee (total)</label><input id="profit" type="number" min="0" step="any" placeholder="0"></div>
 </div>
 <button onclick="calcFare()">Calculate Final Price</button>
 <div class="result" id="fareResult">Enter the fare details, then press Calculate.</div>
@@ -274,28 +276,45 @@ function checkBaggage(){
   var a=airlines[sel.value], cabin=document.getElementById('cabin').value;
   document.getElementById('baggageResult').innerHTML='<strong>'+a.name+' — '+cabin+'</strong><br>Typical allowance: '+a[cabin]+'<br><em>Confirm exact allowance on your e-ticket and airline official policy.</em>';
 }
+function syncFarePax(){
+  var el=document.getElementById('farePax');
+  if(el) el.value=document.getElementById('passengers').value;
+}
 function fareNumbers(){
   var base=parseFloat(document.getElementById('base').value)||0;
   var tax=parseFloat(document.getElementById('tax').value)||0;
+  var baggageFee=parseFloat(document.getElementById('baggageFee').value)||0;
+  var pax=Math.max(1,parseInt(document.getElementById('farePax').value)||1);
   var commissionPct=parseFloat(document.getElementById('commission').value)||0;
   var profit=parseFloat(document.getElementById('profit').value)||0;
-  var commission=base*commissionPct/100;
-  var finalPrice=base+tax-commission+profit;
-  return {currency:(document.getElementById('currency').value||'USD').toUpperCase(),route:document.getElementById('route').value,base:base,tax:tax,commissionPct:commissionPct,commission:commission,profit:profit,finalPrice:finalPrice};
+  var perPerson=base+tax+baggageFee;
+  var subtotal=perPerson*pax;
+  var commission=base*pax*commissionPct/100;
+  var finalPrice=subtotal-commission+profit;
+  var route=document.getElementById('route').value;
+  if(!route){
+    var f=document.getElementById('fromCity').value.trim().toUpperCase(), t=document.getElementById('toCity').value.trim().toUpperCase();
+    var dep=document.getElementById('departDate').value, ret=document.getElementById('returnDate').value;
+    var oneway=document.querySelector('input[name="tripType"]:checked').value==='oneway';
+    if(f&&t) route=f+' to '+t+' | Depart '+dep+(oneway?' | One way':' | Return '+ret);
+  }
+  return {currency:(document.getElementById('currency').value||'USD').toUpperCase(),route:route,base:base,tax:tax,baggageFee:baggageFee,pax:pax,perPerson:perPerson,subtotal:subtotal,commissionPct:commissionPct,commission:commission,profit:profit,finalPrice:finalPrice};
 }
 function fmt(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
 function calcFare(){
   var f=fareNumbers();
   document.getElementById('fareResult').innerHTML=
-  'Base fare: '+f.currency+' '+fmt(f.base)+'<br>Taxes & fees: '+f.currency+' '+fmt(f.tax)+
+  'Fare per person: '+f.currency+' '+fmt(f.base)+'<br>Taxes & fees per person: '+f.currency+' '+fmt(f.tax)+
+  '<br>Extra baggage fee per person: '+f.currency+' '+fmt(f.baggageFee)+
+  '<br>Per person total: '+f.currency+' '+fmt(f.perPerson)+' × '+f.pax+' passenger'+(f.pax===1?'':'s')+' = '+f.currency+' '+fmt(f.subtotal)+
   '<br>Commission ('+f.commissionPct+'%): − '+f.currency+' '+fmt(f.commission)+
   '<br>Profit / service fee: + '+f.currency+' '+fmt(f.profit)+
-  '<br><span class="big">Final customer price: '+f.currency+' '+fmt(f.finalPrice)+'</span>';
+  '<br><span class="big">Total for '+f.pax+' passenger'+(f.pax===1?'':'s')+': '+f.currency+' '+fmt(f.finalPrice)+'</span>';
   return f;
 }
 function sendWhatsApp(){
   var f=calcFare();
-  var msg='Hello SA Travel & Visa Consultancy, flight quote request.\nRoute: '+(f.route||'-')+'\nBase fare: '+f.currency+' '+fmt(f.base)+'\nTaxes: '+f.currency+' '+fmt(f.tax)+'\nFinal price: '+f.currency+' '+fmt(f.finalPrice)+'\nPlease confirm availability and baggage.';
+  var msg='Hello SA Travel & Visa Consultancy, flight quote request.\nRoute: '+(f.route||'-')+'\nPassengers: '+f.pax+'\nFare per person: '+f.currency+' '+fmt(f.base)+'\nTaxes/fees per person: '+f.currency+' '+fmt(f.tax)+'\nBaggage fee per person: '+f.currency+' '+fmt(f.baggageFee)+'\nCalculated total: '+f.currency+' '+fmt(f.finalPrice)+'\nPlease confirm availability, final fare and baggage.';
   window.open('https://wa.me/923218084550?text='+encodeURIComponent(msg),'_blank');
 }
 var codes=[
@@ -378,11 +397,25 @@ function searchFlights(){
   var waMsg='Hello SA Travel & Visa Consultancy, flight quote request.\nRoute: '+from+' to '+to+'\nDepart: '+depart+(oneway?'\nTrip: One way':'\nReturn: '+ret)+'\nPassengers: '+pax+'\nCabin: '+cabin+'\nPlease confirm final fare and baggage.';
   var wa='https://wa.me/923218084550?text='+encodeURIComponent(waMsg);
   box.className='partners show';
-  box.innerHTML='<strong>'+from+' → '+to+'</strong> · '+depart+(oneway?' · One way':' → '+ret)+' · '+pax+' passenger'+(pax==='1'?'':'s')+' · '+cabin.replace('premiumeconomy','premium economy')+'<br>Live prices open on partner sites — confirm the final fare before booking.'+
+  box.innerHTML='<strong>'+from+' → '+to+'</strong> · '+depart+(oneway?' · One way':' → '+ret)+' · '+pax+' passenger'+(pax==='1'?'':'s')+' · '+cabin.replace('premiumeconomy','premium economy')+'<br>See all available flights and live fares on partner sites — confirm the final fare before booking.'+
   '<div class="row"><a target="_blank" rel="noopener" href="'+sky+'">Skyscanner</a>'+
   '<a target="_blank" rel="noopener" href="'+google+'">Google Flights</a>'+
   '<a target="_blank" rel="noopener" href="'+kayak+'">Kayak</a>'+
-  '<a class="wa2" target="_blank" rel="noopener" href="'+wa+'">WhatsApp Quote</a></div>';
+  '<a class="wa2" target="_blank" rel="noopener" href="'+wa+'">WhatsApp Quote</a></div>'+
+  '<div class="airlines"><b>Airline official sites — check available flights:</b><div class="row">'+
+  '<a target="_blank" rel="noopener" href="https://www.emirates.com/">Emirates</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.qatarairways.com/">Qatar Airways</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.turkishairlines.com/">Turkish Airlines</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.etihad.com/">Etihad</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.saudia.com/">Saudia</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.piac.com.pk/">PIA</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.flydubai.com/">flydubai</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.airarabia.com/">Air Arabia</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.britishairways.com/">British Airways</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.lufthansa.com/">Lufthansa</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.singaporeair.com/">Singapore Airlines</a>'+
+  '<a target="_blank" rel="noopener" href="https://www.cathaypacific.com/">Cathay Pacific</a>'+
+  '</div></div>';
 }
 (function(){
   function iso(days){var d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10);}
