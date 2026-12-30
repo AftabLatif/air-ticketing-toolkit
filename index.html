@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Air Ticketing Toolkit — Baggage, Fare Calculator & Airline Codes | SA Global</title>
+<meta name="description" content="Free worldwide air ticketing toolkit: baggage checker for major airlines, fare and commission calculator, airline and airport codes search, refund and reissue guide, transit visa reminder and time zone helper.">
+<link rel="canonical" href="https://aftablatif.github.io/air-ticketing-toolkit/">
+<meta property="og:title" content="Air Ticketing Toolkit | SA Global">
+<meta property="og:description" content="Baggage checker, fare calculator, airline/airport codes, refund guide and time zone helper — free, worldwide.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aftablatif.github.io/air-ticketing-toolkit/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f7fb;color:#16233a;line-height:1.55}
+header{background:#0b2a5b;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
+header .wrap{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:20px}.logo span{color:#7cc4ff}
+nav a{color:#dbeafe;text-decoration:none;margin-left:14px;font-size:14px}
+.hero{background:linear-gradient(135deg,#0b2a5b,#1463c3);color:#fff;padding:34px 16px;text-align:center}
+.hero h1{font-size:30px;margin-bottom:8px}.hero p{max-width:720px;margin:auto;color:#dbeafe}
+main{max-width:980px;margin:auto;padding:18px 14px 40px}
+.card{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(11,42,91,.06)}
+.card h2{font-size:21px;margin-bottom:6px;color:#0b2a5b}
+.sub{color:#52627a;font-size:14px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid #b9c7dc;border-radius:9px;font-size:16px;background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:25px}nav a{margin-left:9px}}
+button{background:#1463c3;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;width:100%}
+button:hover{background:#0b2a5b}
+.result{background:#eef6ff;border:1px solid #bcd8fb;border-radius:10px;padding:13px;margin-top:13px;font-size:15px}
+.warn{background:#fff7e6;border:1px solid #f2d492;border-radius:10px;padding:11px;margin-top:11px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th,td{border-bottom:1px solid #e2eaf4;padding:8px 6px;text-align:left}
+th{color:#0b2a5b}
+ul{margin:8px 0 8px 20px}li{margin:5px 0}
+.wa{background:#1faa55}.wa:hover{background:#14803e}
+footer{background:#0b2a5b;color:#dbeafe;text-align:center;padding:22px 14px;font-size:14px}
+footer a{color:#7cc4ff}
+.big{font-size:22px;font-weight:800;color:#0b2a5b}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo">SA <span>Global</span> — Air Ticketing Toolkit</div>
+<nav><a href="#baggage">Baggage</a><a href="#fare">Fare</a><a href="#codes">Codes</a><a href="#guide">Guide</a><a href="https://aftablatif.cv">SA Travel</a></nav>
+</div></header>
+
+<section class="hero">
+<h1>Air Ticketing Toolkit</h1>
+<p>Free worldwide tools for travellers and ticket sellers: baggage checker, fare calculator, airline &amp; airport codes, refund guide, transit reminder and time zone helper.</p>
+</section>
+
+<main>
+
+<section class="card" id="baggage">
+<h2>1. World Baggage Checker</h2>
+<p class="sub">Typical allowances for major world airlines. Always confirm on your ticket and the airline's official baggage policy before you travel — rules change by route, fare type and date.</p>
+<div class="grid">
+<div><label for="airline">Airline</label><select id="airline"></select></div>
+<div><label for="cabin">Cabin</label><select id="cabin"><option value="economy">Economy</option><option value="business">Business</option></select></div>
+</div>
+<button onclick="checkBaggage()">Check Baggage</button>
+<div class="result" id="baggageResult">Select an airline and cabin, then press Check Baggage.</div>
+<div class="warn">⚠️ These are typical allowances only, not a guarantee. Some economy fares include no checked bag. Confirm the exact allowance printed on your e-ticket.</div>
+</section>
+
+<section class="card" id="fare">
+<h2>2. Fare Calculator</h2>
+<p class="sub">Type your own numbers. Final customer price = base fare + tax − commission + profit. No fares are invented by this tool.</p>
+<div class="grid">
+<div><label for="currency">Currency code (e.g. USD, PKR, SAR, GBP)</label><input id="currency" value="USD" maxlength="6"></div>
+<div><label for="route">Route / ticket note (optional)</label><input id="route" placeholder="e.g. Lahore to Dubai return"></div>
+<div><label for="base">Base fare</label><input id="base" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="tax">Taxes &amp; fees</label><input id="tax" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="commission">Commission % (on base fare)</label><input id="commission" type="number" min="0" step="any" placeholder="0"></div>
+<div><label for="profit">Your profit / service fee</label><input id="profit" type="number" min="0" step="any" placeholder="0"></div>
+</div>
+<button onclick="calcFare()">Calculate Final Price</button>
+<div class="result" id="fareResult">Enter the fare details, then press Calculate.</div>
+<button class="wa" onclick="sendWhatsApp()">Send Quote on WhatsApp</button>
+</section>
+
+<section class="card" id="codes">
+<h2>3. Airline &amp; Airport Codes Search</h2>
+<p class="sub">Search by code, airline, airport or city.</p>
+<label for="codeSearch">Search codes</label>
+<input id="codeSearch" placeholder="Try EK, Dubai, LHR, Pakistan..." oninput="filterCodes()">
+<div id="codeTable"></div>
+</section>
+
+<section class="card" id="guide">
+<h2>4. Refund &amp; Reissue Guide</h2>
+<p class="sub">Checklist before you change or refund a ticket. Exact fees always depend on the fare rules of your ticket.</p>
+<ul>
+<li><strong>Date change (reissue):</strong> check change fee + fare difference, new date seat availability, and whether the ticket must be reissued before the original flight departs.</li>
+<li><strong>Refund:</strong> check if the fare is refundable, refund fee, taxes refundable or not, refund to original payment method, and processing time.</li>
+<li><strong>No-show:</strong> if you miss the flight without informing, many fares lose all value. Always cancel or change before departure time.</li>
+<li><strong>Name correction:</strong> spelling corrections may be allowed with documents; full name change to another person is usually not allowed.</li>
+<li><strong>Keep proof:</strong> save e-ticket, fare rules screenshot, payment receipt and every airline/agent email.</li>
+</ul>
+</section>
+
+<section class="card" id="transit">
+<h2>5. Transit Visa Reminder</h2>
+<p class="sub">Layover in another country? Rules depend on your nationality, residence permit, layover length and whether you leave the airport.</p>
+<label for="layover">Layover country / airport</label>
+<input id="layover" placeholder="e.g. UK (London), UAE (Dubai), Qatar (Doha)">
+<button onclick="transitReminder()">Show Reminder</button>
+<div class="result" id="transitResult">Enter your layover country to see what to check.</div>
+<div class="warn">⚠️ This is a reminder only, not visa advice. Always confirm transit rules on the official government / embassy website and with your airline before booking.</div>
+</section>
+
+<section class="card" id="timezone">
+<h2>6. Time Zone Helper</h2>
+<p class="sub">Enter UTC offsets, for example Pakistan +5, UAE +4, UK 0 or +1 in summer, New York −4/−5.</p>
+<div class="grid">
+<div><label for="fromOffset">From UTC offset</label><input id="fromOffset" type="number" step="0.5" value="5"></div>
+<div><label for="toOffset">To UTC offset</label><input id="toOffset" type="number" step="0.5" value="4"></div>
+<div><label for="fromTime">Time there (24h, e.g. 14:30)</label><input id="fromTime" value="14:30"></div>
+</div>
+<button onclick="calcTimeZone()">Calculate Time Difference</button>
+<div class="result" id="tzResult">Enter offsets and a time, then press Calculate.</div>
+</section>
+
+<section class="card">
+<h2>Need a Ticket or Quote?</h2>
+<p class="sub">Talk to our team at SA Travel &amp; Visa Consultancy for worldwide flights, Umrah, visas and travel services.</p>
+<button class="wa" onclick="window.open('https://wa.me/923218084550?text='+encodeURIComponent('Hello SA Travel, I need a flight quote.'),'_blank')">Chat on WhatsApp</button>
+</section>
+
+</main>
+<footer>
+<p><strong>SA Global</strong> — Worldwide travel &amp; services · <a href="https://aftablatif.cv">aftablatif.cv</a></p>
+<p>Baggage, refund and transit rules change — always confirm with the airline and official sources.</p>
+</footer>
+
+<script>
+var airlines=[
+{name:"Emirates (EK)",economy:"Hand 7 kg · Checked typically 20–35 kg by fare",business:"Hand 7–14 kg · Checked typically 40 kg"},
+{name:"Qatar Airways (QR)",economy:"Hand 7 kg · Checked typically 25–35 kg by fare",business:"Hand 15 kg · Checked typically 40 kg"},
+{name:"British Airways (BA)",economy:"Hand 23 kg · Checked typically 23 kg (some fares hand only)",business:"Hand 23 kg · Checked typically 2 × 32 kg"},
+{name:"Lufthansa (LH)",economy:"Hand 8 kg · Checked typically 23 kg (some fares hand only)",business:"Hand 2 × 8 kg · Checked typically 2 × 32 kg"},
+{name:"Air France (AF)",economy:"Hand 12 kg · Checked typically 23 kg (some fares hand only)",business:"Hand 18 kg · Checked typically 2 × 32 kg"},
+{name:"KLM (KL)",economy:"Hand 12 kg · Checked typically 23 kg (some fares hand only)",business:"Hand 18 kg · Checked typically 2 × 32 kg"},
+{name:"Turkish Airlines (TK)",economy:"Hand 8 kg · Checked typically 20–30 kg by route",business:"Hand 16 kg · Checked typically 40 kg"},
+{name:"Singapore Airlines (SQ)",economy:"Hand 7 kg · Checked typically 25–30 kg by fare",business:"Hand 14 kg · Checked typically 40 kg"},
+{name:"Cathay Pacific (CX)",economy:"Hand 7 kg · Checked typically 23 kg by fare",business:"Hand 10 kg · Checked typically 32 kg"},
+{name:"ANA (NH)",economy:"Hand 10 kg · Checked typically 2 × 23 kg on many routes",business:"Hand 10 kg · Checked typically 2 × 32 kg"},
+{name:"Qantas (QF)",economy:"Hand 7 kg · Checked typically 30 kg on many routes",business:"Hand 14 kg · Checked typically 40 kg"},
+{name:"American Airlines (AA)",economy:"Hand 10 kg approx · Checked typically 23 kg (fees may apply)",business:"Hand 10 kg approx · Checked typically 2 × 32 kg"},
+{name:"Delta (DL)",economy:"Hand approx 10 kg · Checked typically 23 kg (fees may apply)",business:"Hand approx 10 kg · Checked typically 2 × 32 kg"},
+{name:"United (UA)",economy:"Hand approx 10 kg · Checked typically 23 kg (some fares hand only)",business:"Hand approx 10 kg · Checked typically 2 × 32 kg"},
+{name:"Air Canada (AC)",economy:"Hand 10 kg · Checked typically 23 kg (some fares hand only)",business:"Hand 10 kg · Checked typically 2 × 32 kg"},
+{name:"PIA Pakistan (PK)",economy:"Hand 7 kg · Checked typically 20–40 kg by route/fare",business:"Hand 7 kg · Checked typically 40 kg"},
+{name:"Etihad (EY)",economy:"Hand 7 kg · Checked typically 23–35 kg by fare",business:"Hand 12 kg · Checked typically 40 kg"},
+{name:"Gulf Air (GF)",economy:"Hand 6 kg · Checked typically 23–30 kg by fare",business:"Hand 9 kg · Checked typically 40 kg"},
+{name:"Oman Air (WY)",economy:"Hand 7 kg · Checked typically 20–30 kg by fare",business:"Hand 14 kg · Checked typically 40 kg"},
+{name:"Saudia (SV)",economy:"Hand 7 kg · Checked typically 23 kg ×1–2 by fare",business:"Hand 9 kg · Checked typically 32 kg ×2"},
+{name:"EgyptAir (MS)",economy:"Hand 8 kg · Checked typically 23 kg ×1–2 by fare",business:"Hand 16 kg · Checked typically 32 kg ×2"},
+{name:"Royal Jordanian (RJ)",economy:"Hand 7 kg · Checked typically 23–30 kg by fare",business:"Hand 14 kg · Checked typically 40 kg"},
+{name:"Ethiopian (ET)",economy:"Hand 7 kg · Checked typically 23 kg ×1–2 by route",business:"Hand 14 kg · Checked typically 32 kg ×2"}
+];
+var sel=document.getElementById('airline');
+airlines.forEach(function(a,i){var o=document.createElement('option');o.value=i;o.textContent=a.name;sel.appendChild(o);});
+function checkBaggage(){
+  var a=airlines[sel.value], cabin=document.getElementById('cabin').value;
+  document.getElementById('baggageResult').innerHTML='<strong>'+a.name+' — '+cabin+'</strong><br>Typical allowance: '+a[cabin]+'<br><em>Confirm exact allowance on your e-ticket and airline official policy.</em>';
+}
+function fareNumbers(){
+  var base=parseFloat(document.getElementById('base').value)||0;
+  var tax=parseFloat(document.getElementById('tax').value)||0;
+  var commissionPct=parseFloat(document.getElementById('commission').value)||0;
+  var profit=parseFloat(document.getElementById('profit').value)||0;
+  var commission=base*commissionPct/100;
+  var finalPrice=base+tax-commission+profit;
+  return {currency:(document.getElementById('currency').value||'USD').toUpperCase(),route:document.getElementById('route').value,base:base,tax:tax,commissionPct:commissionPct,commission:commission,profit:profit,finalPrice:finalPrice};
+}
+function fmt(n){return n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calcFare(){
+  var f=fareNumbers();
+  document.getElementById('fareResult').innerHTML=
+  'Base fare: '+f.currency+' '+fmt(f.base)+'<br>Taxes & fees: '+f.currency+' '+fmt(f.tax)+
+  '<br>Commission ('+f.commissionPct+'%): − '+f.currency+' '+fmt(f.commission)+
+  '<br>Profit / service fee: + '+f.currency+' '+fmt(f.profit)+
+  '<br><span class="big">Final customer price: '+f.currency+' '+fmt(f.finalPrice)+'</span>';
+  return f;
+}
+function sendWhatsApp(){
+  var f=calcFare();
+  var msg='Hello SA Travel, flight quote request.\nRoute: '+(f.route||'-')+'\nBase fare: '+f.currency+' '+fmt(f.base)+'\nTaxes: '+f.currency+' '+fmt(f.tax)+'\nFinal price: '+f.currency+' '+fmt(f.finalPrice)+'\nPlease confirm availability and baggage.';
+  window.open('https://wa.me/923218084550?text='+encodeURIComponent(msg),'_blank');
+}
+var codes=[
+["EK","Emirates","Airline"],["QR","Qatar Airways","Airline"],["BA","British Airways","Airline"],["LH","Lufthansa","Airline"],
+["AF","Air France","Airline"],["KL","KLM","Airline"],["TK","Turkish Airlines","Airline"],["SQ","Singapore Airlines","Airline"],
+["CX","Cathay Pacific","Airline"],["NH","ANA All Nippon","Airline"],["QF","Qantas","Airline"],["AA","American Airlines","Airline"],
+["DL","Delta Air Lines","Airline"],["UA","United Airlines","Airline"],["AC","Air Canada","Airline"],["PK","PIA Pakistan","Airline"],
+["EY","Etihad Airways","Airline"],["GF","Gulf Air","Airline"],["WY","Oman Air","Airline"],["SV","Saudia","Airline"],
+["MS","EgyptAir","Airline"],["RJ","Royal Jordanian","Airline"],["ET","Ethiopian Airlines","Airline"],
+["LHR","London Heathrow, UK","Airport"],["DXB","Dubai, UAE","Airport"],["DOH","Doha, Qatar","Airport"],["IST","Istanbul, Türkiye","Airport"],
+["JFK","New York JFK, USA","Airport"],["LAX","Los Angeles, USA","Airport"],["SIN","Singapore Changi","Airport"],["HKG","Hong Kong","Airport"],
+["NRT","Tokyo Narita, Japan","Airport"],["SYD","Sydney, Australia","Airport"],["FRA","Frankfurt, Germany","Airport"],["AMS","Amsterdam, Netherlands","Airport"],
+["CDG","Paris Charles de Gaulle, France","Airport"],["LHE","Lahore, Pakistan","Airport"],["KHI","Karachi, Pakistan","Airport"],["ISB","Islamabad, Pakistan","Airport"],
+["AUH","Abu Dhabi, UAE","Airport"],["RUH","Riyadh, Saudi Arabia","Airport"],["JED","Jeddah, Saudi Arabia","Airport"],["KUL","Kuala Lumpur, Malaysia","Airport"],
+["BKK","Bangkok, Thailand","Airport"],["DEL","Delhi, India","Airport"],["BOM","Mumbai, India","Airport"],["YYZ","Toronto, Canada","Airport"],
+["ORD","Chicago O'Hare, USA","Airport"],["MIA","Miami, USA","Airport"],["MAD","Madrid, Spain","Airport"],["FCO","Rome, Italy","Airport"]
+];
+function renderCodes(list){
+  var html='<table><tr><th>Code</th><th>Name</th><th>Type</th></tr>';
+  list.forEach(function(c){html+='<tr><td><strong>'+c[0]+'</strong></td><td>'+c[1]+'</td><td>'+c[2]+'</td></tr>';});
+  html+='</table>';
+  if(!list.length) html='<p class="sub">No match found. Try another code or city.</p>';
+  document.getElementById('codeTable').innerHTML=html;
+}
+function filterCodes(){
+  var q=document.getElementById('codeSearch').value.toLowerCase();
+  renderCodes(codes.filter(function(c){return (c[0]+' '+c[1]+' '+c[2]).toLowerCase().indexOf(q)>-1;}));
+}
+renderCodes(codes);
+function transitReminder(){
+  var place=document.getElementById('layover').value.trim()||'your layover country';
+  document.getElementById('transitResult').innerHTML='<strong>Layover: '+place+'</strong><ul>'+
+  '<li>Check if your nationality needs a transit visa for '+place+'.</li>'+
+  '<li>Check layover length and whether you must collect baggage / change terminal.</li>'+
+  '<li>Check if a valid visa or residence permit of another country gives exemption.</li>'+
+  '<li>Confirm on the official government/embassy website and with your airline before booking.</li></ul>';
+}
+function calcTimeZone(){
+  var from=parseFloat(document.getElementById('fromOffset').value)||0;
+  var to=parseFloat(document.getElementById('toOffset').value)||0;
+  var t=document.getElementById('fromTime').value.split(':');
+  var mins=(parseInt(t[0])||0)*60+(parseInt(t[1])||0)+(to-from)*60;
+  var day='';
+  if(mins<0){mins+=1440;day=' (previous day)';}
+  if(mins>=1440){mins-=1440;day=' (next day)';}
+  var hh=Math.floor(mins/60), mm=Math.round(mins%60);
+  var diff=to-from;
+  document.getElementById('tzResult').innerHTML='Time difference: <strong>'+(diff>0?'+':'')+diff+' hours</strong><br>Converted time: <span class="big">'+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+day+'</span>';
+}
+</script>
+</body>
+</html>
