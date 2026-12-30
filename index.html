@@ -71,6 +71,25 @@ footer .flogo{font-weight:800;font-size:18px;color:#fff;margin-bottom:6px}
 footer .flogo span{color:var(--sky)}
 footer a{color:var(--sky);text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
+
+.searchbox{background:#fff;color:var(--ink);max-width:920px;margin:26px auto 0;border-radius:18px;padding:18px;text-align:left;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.trip{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.trip label{margin:0;cursor:pointer}
+.trip input{position:absolute;opacity:0;width:auto}
+.trip span{display:inline-block;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--muted)}
+.trip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.sgrid{display:grid;grid-template-columns:1fr 44px 1fr 1fr 1fr;gap:10px;align-items:end}
+.sgrid2{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;align-items:end;margin-top:4px}
+.searchbox label{margin-top:6px}
+.swap{width:44px;height:48px;margin:0 0 1px;border-radius:50%;font-size:19px;padding:0}
+.searchbtn{background:linear-gradient(135deg,#00a698,#007a70);font-size:18px;padding:15px;margin-top:0;box-shadow:0 8px 20px rgba(0,166,152,.35)}
+.partners{display:none;margin-top:14px;background:#eef6ff;border:1px solid #bcd8fb;border-radius:12px;padding:14px;font-size:14.5px}
+.partners.show{display:block}
+.partners .row{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.partners a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:15px;padding:12px 10px;border-radius:11px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy))}
+.partners a.wa2{background:linear-gradient(135deg,var(--green),var(--green2))}
+.searchnote{font-size:12.5px;color:var(--muted);margin-top:10px}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr 44px 1fr}.sgrid .datecell{grid-column:span 1}.sgrid2{grid-template-columns:1fr 1fr}.searchbtn{grid-column:span 2}}
 footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;line-height:1.6}
 </style>
 </head>
@@ -82,8 +101,39 @@ footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;l
 
 <section class="hero">
 <div class="kicker">SA Travel &amp; Visa Consultancy · Free · Worldwide</div>
-<h1>Air Ticketing <span class="accent">Toolkit</span></h1>
+<h1>Search Flights <span class="accent">Worldwide</span></h1>
 <p>Professional tools for travellers and ticket sellers — baggage checker, fare calculator, airline &amp; airport codes, refund guide, transit reminder and time zone helper, all in one place, by SA Travel &amp; Visa Consultancy.</p>
+<div class="searchbox" id="flightSearch">
+<div class="trip" role="radiogroup" aria-label="Trip type">
+<label><input type="radio" name="tripType" value="return" checked onchange="tripToggle()"><span>Return</span></label>
+<label><input type="radio" name="tripType" value="oneway" onchange="tripToggle()"><span>One way</span></label>
+</div>
+<div class="sgrid">
+<div><label for="fromCity">From</label><input id="fromCity" list="airports" placeholder="City or code, e.g. LHE" value="LHE" autocomplete="off"></div>
+<button type="button" class="swap" onclick="swapCities()" aria-label="Swap From and To" title="Swap">⇄</button>
+<div><label for="toCity">To</label><input id="toCity" list="airports" placeholder="City or code, e.g. DXB" value="DXB" autocomplete="off"></div>
+<div class="datecell"><label for="departDate">Depart</label><input type="date" id="departDate"></div>
+<div class="datecell" id="returnWrap"><label for="returnDate">Return</label><input type="date" id="returnDate"></div>
+</div>
+<datalist id="airports">
+<option value="LHE" label="Lahore, Pakistan"></option><option value="KHI" label="Karachi, Pakistan"></option><option value="ISB" label="Islamabad, Pakistan"></option>
+<option value="DXB" label="Dubai, UAE"></option><option value="AUH" label="Abu Dhabi, UAE"></option><option value="DOH" label="Doha, Qatar"></option>
+<option value="RUH" label="Riyadh, Saudi Arabia"></option><option value="JED" label="Jeddah, Saudi Arabia"></option><option value="IST" label="Istanbul, Türkiye"></option>
+<option value="LHR" label="London Heathrow, UK"></option><option value="FRA" label="Frankfurt, Germany"></option><option value="AMS" label="Amsterdam, Netherlands"></option>
+<option value="CDG" label="Paris, France"></option><option value="MAD" label="Madrid, Spain"></option><option value="FCO" label="Rome, Italy"></option>
+<option value="JFK" label="New York, USA"></option><option value="LAX" label="Los Angeles, USA"></option><option value="ORD" label="Chicago, USA"></option>
+<option value="MIA" label="Miami, USA"></option><option value="YYZ" label="Toronto, Canada"></option><option value="SIN" label="Singapore"></option>
+<option value="HKG" label="Hong Kong"></option><option value="NRT" label="Tokyo, Japan"></option><option value="SYD" label="Sydney, Australia"></option>
+<option value="KUL" label="Kuala Lumpur, Malaysia"></option><option value="BKK" label="Bangkok, Thailand"></option><option value="DEL" label="Delhi, India"></option>
+</datalist>
+<div class="sgrid2">
+<div><label for="passengers">Passengers</label><select id="passengers"><option value="1">1 adult</option><option value="2">2 adults</option><option value="3">3 adults</option><option value="4">4 adults</option><option value="5">5 adults</option><option value="6">6 adults</option></select></div>
+<div><label for="cabinClass">Cabin class</label><select id="cabinClass"><option value="economy">Economy</option><option value="premiumeconomy">Premium economy</option><option value="business">Business</option><option value="first">First</option></select></div>
+<button type="button" class="searchbtn" onclick="searchFlights()">Search flights →</button>
+</div>
+<div class="partners" id="partnerResults" aria-live="polite"></div>
+<p class="searchnote">Prices and results open on partner sites (Skyscanner, Google Flights, Kayak). This page does not invent fares — always confirm the final fare, baggage and refund rules before booking, or ask SA Travel &amp; Visa Consultancy on WhatsApp.</p>
+</div>
 <div class="cta">
 <a class="primary" href="#fare">Calculate a Fare</a>
 <a class="ghost" href="#baggage">Check Baggage</a>
@@ -93,7 +143,7 @@ footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;l
 <div class="strip"><div class="wrap">
 <span><b>23</b> world airlines</span>
 <span><b>51</b> airline &amp; airport codes</span>
-<span><b>7</b> free tools</span>
+<span><b>8</b> free tools</span>
 <span>Worldwide, by <b>SA Travel &amp; Visa Consultancy</b></span>
 </div></div>
 
@@ -295,6 +345,52 @@ function calcTimeZone(){
   var diff=to-from;
   document.getElementById('tzResult').innerHTML='Time difference: <strong>'+(diff>0?'+':'')+diff+' hours</strong><br>Converted time: <span class="big">'+String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0')+day+'</span>';
 }
+
+function tripToggle(){
+  var oneway=document.querySelector('input[name="tripType"]:checked').value==='oneway';
+  document.getElementById('returnWrap').style.opacity=oneway?'.35':'1';
+  document.getElementById('returnDate').disabled=oneway;
+}
+function swapCities(){
+  var a=document.getElementById('fromCity'), b=document.getElementById('toCity'), t=a.value;
+  a.value=b.value; b.value=t;
+}
+function yymmdd(d){return d.slice(2).replace(/-/g,'');}
+function searchFlights(){
+  var from=document.getElementById('fromCity').value.trim().toUpperCase();
+  var to=document.getElementById('toCity').value.trim().toUpperCase();
+  var depart=document.getElementById('departDate').value;
+  var ret=document.getElementById('returnDate').value;
+  var oneway=document.querySelector('input[name="tripType"]:checked').value==='oneway';
+  var pax=document.getElementById('passengers').value;
+  var cabin=document.getElementById('cabinClass').value;
+  var box=document.getElementById('partnerResults');
+  function fail(msg){box.className='partners show';box.innerHTML='<strong>'+msg+'</strong>';}
+  if(!from||!to) return fail('Please enter From and To city or airport code.');
+  if(from===to) return fail('From and To cannot be the same. Please change one city.');
+  if(!depart) return fail('Please select a departure date.');
+  if(!oneway&&!ret) return fail('Please select a return date, or choose One way.');
+  if(!oneway&&ret<depart) return fail('Return date cannot be before departure date.');
+  var sky='https://www.skyscanner.net/transport/flights/'+encodeURIComponent(from.toLowerCase())+'/'+encodeURIComponent(to.toLowerCase())+'/'+yymmdd(depart)+'/'+(oneway?'':yymmdd(ret)+'/')+'?adults='+pax+'&cabinclass='+cabin;
+  var gq='Flights from '+from+' to '+to+' on '+depart+(oneway?'':' returning '+ret)+' '+pax+' passenger'+(pax==='1'?'':'s')+' '+cabin.replace('premiumeconomy','premium economy');
+  var google='https://www.google.com/travel/flights?q='+encodeURIComponent(gq);
+  var kayak='https://www.kayak.com/flights/'+encodeURIComponent(from)+'-'+encodeURIComponent(to)+'/'+depart+(oneway?'':'/'+ret)+'?sort=bestflight_a';
+  var waMsg='Hello SA Travel & Visa Consultancy, flight quote request.\nRoute: '+from+' to '+to+'\nDepart: '+depart+(oneway?'\nTrip: One way':'\nReturn: '+ret)+'\nPassengers: '+pax+'\nCabin: '+cabin+'\nPlease confirm final fare and baggage.';
+  var wa='https://wa.me/923218084550?text='+encodeURIComponent(waMsg);
+  box.className='partners show';
+  box.innerHTML='<strong>'+from+' → '+to+'</strong> · '+depart+(oneway?' · One way':' → '+ret)+' · '+pax+' passenger'+(pax==='1'?'':'s')+' · '+cabin.replace('premiumeconomy','premium economy')+'<br>Live prices open on partner sites — confirm the final fare before booking.'+
+  '<div class="row"><a target="_blank" rel="noopener" href="'+sky+'">Skyscanner</a>'+
+  '<a target="_blank" rel="noopener" href="'+google+'">Google Flights</a>'+
+  '<a target="_blank" rel="noopener" href="'+kayak+'">Kayak</a>'+
+  '<a class="wa2" target="_blank" rel="noopener" href="'+wa+'">WhatsApp Quote</a></div>';
+}
+(function(){
+  function iso(days){var d=new Date();d.setDate(d.getDate()+days);return d.toISOString().slice(0,10);}
+  document.getElementById('departDate').value=iso(14);
+  document.getElementById('returnDate').value=iso(21);
+  document.getElementById('departDate').min=iso(0);
+  document.getElementById('returnDate').min=iso(0);
+})();
 </script>
 </body>
 </html>
