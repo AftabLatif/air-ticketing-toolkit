@@ -10,52 +10,101 @@
 <meta property="og:description" content="Baggage checker, fare calculator, airline/airport codes, refund guide and time zone helper — free, worldwide.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aftablatif.github.io/air-ticketing-toolkit/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b2a5b'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-weight='bold'%3E%E2%9C%88%3C/text%3E%3C/svg%3E">
 <style>
+:root{--navy:#0b2a5b;--navy2:#08204a;--blue:#1463c3;--sky:#7cc4ff;--ink:#16233a;--muted:#52627a;--line:#dbe4f0;--bg:#f4f7fb;--green:#1faa55;--green2:#14803e;--gold:#f5b942}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f7fb;color:#16233a;line-height:1.55}
-header{background:#0b2a5b;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:10}
-header .wrap{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.logo{font-weight:800;font-size:20px}.logo span{color:#7cc4ff}
-nav a{color:#dbeafe;text-decoration:none;margin-left:14px;font-size:14px}
-.hero{background:linear-gradient(135deg,#0b2a5b,#1463c3);color:#fff;padding:34px 16px;text-align:center}
-.hero h1{font-size:30px;margin-bottom:8px}.hero p{max-width:720px;margin:auto;color:#dbeafe}
-main{max-width:980px;margin:auto;padding:18px 14px 40px}
-.card{background:#fff;border:1px solid #dbe4f0;border-radius:14px;padding:18px;margin:16px 0;box-shadow:0 2px 10px rgba(11,42,91,.06)}
-.card h2{font-size:21px;margin-bottom:6px;color:#0b2a5b}
-.sub{color:#52627a;font-size:14px;margin-bottom:12px}
-label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
-input,select{width:100%;padding:11px;border:1px solid #b9c7dc;border-radius:9px;font-size:16px;background:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:25px}nav a{margin-left:9px}}
-button{background:#1463c3;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px;width:100%}
-button:hover{background:#0b2a5b}
-.result{background:#eef6ff;border:1px solid #bcd8fb;border-radius:10px;padding:13px;margin-top:13px;font-size:15px}
-.warn{background:#fff7e6;border:1px solid #f2d492;border-radius:10px;padding:11px;margin-top:11px;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-th,td{border-bottom:1px solid #e2eaf4;padding:8px 6px;text-align:left}
-th{color:#0b2a5b}
-ul{margin:8px 0 8px 20px}li{margin:5px 0}
-.wa{background:#1faa55}.wa:hover{background:#14803e}
-footer{background:#0b2a5b;color:#dbeafe;text-align:center;padding:22px 14px;font-size:14px}
-footer a{color:#7cc4ff}
-.big{font-size:22px;font-weight:800;color:#0b2a5b}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:rgba(8,32,74,.97);color:#fff;padding:12px 16px;position:sticky;top:0;z-index:50;box-shadow:0 4px 18px rgba(8,32,74,.25)}
+header .wrap{max-width:1020px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:19px;letter-spacing:.2px;display:flex;align-items:center;gap:9px}
+.logo .mark{background:linear-gradient(135deg,var(--blue),var(--sky));width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:18px}
+.logo span{color:var(--sky)}
+.logo small{display:block;font-size:11px;font-weight:600;color:#bcd8fb;letter-spacing:1.4px;text-transform:uppercase}
+nav a{color:#dbeafe;text-decoration:none;margin-left:15px;font-size:14px;font-weight:600}
+nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(124,196,255,.45),transparent 60%),radial-gradient(700px 380px at 8% 110%,rgba(245,185,66,.28),transparent 55%),linear-gradient(135deg,var(--navy2),var(--navy) 45%,var(--blue));color:#fff;padding:52px 16px 44px;text-align:center}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#eaf4ff;font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.hero h1{font-size:38px;line-height:1.15;margin-bottom:12px}
+.hero h1 .accent{color:var(--sky)}
+.hero p{max-width:740px;margin:auto;color:#dbeafe;font-size:17px}
+.cta{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.cta a{text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:11px}
+.cta .primary{background:var(--gold);color:#3a2a00;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.cta .primary:hover{background:#ffca5f}
+.cta .ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.cta .ghost:hover{background:rgba(255,255,255,.12)}
+.strip{background:#fff;border-bottom:1px solid var(--line)}
+.strip .wrap{max-width:1020px;margin:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:14px 16px;font-size:13.5px;color:var(--muted);font-weight:600}
+.strip b{color:var(--navy)}
+main{max-width:1020px;margin:auto;padding:22px 14px 46px}
+.pills{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:4px 0 8px}
+.pills a{background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-size:13.5px;font-weight:700;padding:8px 15px;border-radius:999px;box-shadow:0 2px 6px rgba(11,42,91,.05)}
+.pills a:hover{border-color:var(--blue);color:var(--blue)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:18px 0;box-shadow:0 10px 28px rgba(11,42,91,.08);scroll-margin-top:84px}
+.label{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--blue);margin-bottom:5px}
+.card h2{font-size:23px;margin-bottom:6px;color:var(--navy);line-height:1.25}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px;color:#2b3d5c}
+input,select{width:100%;padding:12px 13px;border:1.5px solid #b9c7dc;border-radius:11px;font-size:16px;background:#fff;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(20,99,195,.18)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.hero h1{font-size:29px}.hero{padding:40px 16px 34px}nav a{margin-left:10px}.card{padding:20px 16px}}
+button{background:linear-gradient(135deg,var(--blue),var(--navy));color:#fff;border:0;padding:13px 18px;border-radius:11px;font-size:16px;font-weight:700;cursor:pointer;margin-top:16px;width:100%;box-shadow:0 6px 16px rgba(20,99,195,.28);transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(20,99,195,.34)}
+button:focus-visible,a:focus-visible{outline:3px solid rgba(20,99,195,.45);outline-offset:2px}
+.result{background:#eef6ff;border:1px solid #bcd8fb;border-radius:12px;padding:14px;margin-top:14px;font-size:15px}
+.warn{background:#fff7e6;border:1px solid #f2d492;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px}
+.tablewrap{overflow-x:auto;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #e2eaf4;padding:9px 7px;text-align:left}
+th{color:var(--navy);background:#f0f5fc}
+tbody tr:hover{background:#f7fbff}
+ul{margin:8px 0 8px 20px}li{margin:6px 0}
+.wa{background:linear-gradient(135deg,var(--green),var(--green2));box-shadow:0 6px 16px rgba(31,170,85,.3)}
+.big{font-size:22px;font-weight:800;color:var(--navy)}
+.ctacard{background:linear-gradient(135deg,var(--navy2),var(--blue));color:#fff;border:0}
+.ctacard h2{color:#fff}.ctacard .sub{color:#dbeafe}.ctacard .label{color:var(--sky)}
+footer{background:var(--navy2);color:#c9dcf5;text-align:center;padding:30px 16px 26px;font-size:14px}
+footer .flogo{font-weight:800;font-size:18px;color:#fff;margin-bottom:6px}
+footer .flogo span{color:var(--sky)}
+footer a{color:var(--sky);text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+footer .fine{max-width:760px;margin:12px auto 0;font-size:12.5px;color:#93aed2;line-height:1.6}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="logo">SA <span>Global</span> — Air Ticketing Toolkit</div>
+<div class="logo"><span class="mark">✈</span><span>SA <span>Global</span><small>Air Ticketing Toolkit</small></span></div>
 <nav><a href="#baggage">Baggage</a><a href="#fare">Fare</a><a href="#codes">Codes</a><a href="#guide">Guide</a><a href="https://aftablatif.cv">SA Travel</a></nav>
 </div></header>
 
 <section class="hero">
-<h1>Air Ticketing Toolkit</h1>
-<p>Free worldwide tools for travellers and ticket sellers: baggage checker, fare calculator, airline &amp; airport codes, refund guide, transit reminder and time zone helper.</p>
+<div class="kicker">Free · Worldwide · No Sign-Up</div>
+<h1>Air Ticketing <span class="accent">Toolkit</span></h1>
+<p>Professional tools for travellers and ticket sellers — baggage checker, fare calculator, airline &amp; airport codes, refund guide, transit reminder and time zone helper, all in one place.</p>
+<div class="cta">
+<a class="primary" href="#fare">Calculate a Fare</a>
+<a class="ghost" href="#baggage">Check Baggage</a>
+</div>
 </section>
 
+<div class="strip"><div class="wrap">
+<span><b>23</b> world airlines</span>
+<span><b>51</b> airline &amp; airport codes</span>
+<span><b>7</b> free tools</span>
+<span>Worldwide, by <b>SA Global</b></span>
+</div></div>
+
 <main>
+<div class="pills">
+<a href="#baggage">🧳 Baggage</a><a href="#fare">🧮 Fare</a><a href="#codes">🔎 Codes</a><a href="#guide">↩️ Refund Guide</a><a href="#transit">🛂 Transit</a><a href="#timezone">🕐 Time Zones</a>
+</div>
 
 <section class="card" id="baggage">
-<h2>1. World Baggage Checker</h2>
+<div class="label">Tool 01 · Baggage</div>
+<h2>World Baggage Checker</h2>
 <p class="sub">Typical allowances for major world airlines. Always confirm on your ticket and the airline's official baggage policy before you travel — rules change by route, fare type and date.</p>
 <div class="grid">
 <div><label for="airline">Airline</label><select id="airline"></select></div>
@@ -67,7 +116,8 @@ footer a{color:#7cc4ff}
 </section>
 
 <section class="card" id="fare">
-<h2>2. Fare Calculator</h2>
+<div class="label">Tool 02 · Pricing</div>
+<h2>Fare Calculator</h2>
 <p class="sub">Type your own numbers. Final customer price = base fare + tax − commission + profit. No fares are invented by this tool.</p>
 <div class="grid">
 <div><label for="currency">Currency code (e.g. USD, PKR, SAR, GBP)</label><input id="currency" value="USD" maxlength="6"></div>
@@ -83,15 +133,17 @@ footer a{color:#7cc4ff}
 </section>
 
 <section class="card" id="codes">
-<h2>3. Airline &amp; Airport Codes Search</h2>
+<div class="label">Tool 03 · Reference</div>
+<h2>Airline &amp; Airport Codes Search</h2>
 <p class="sub">Search by code, airline, airport or city.</p>
 <label for="codeSearch">Search codes</label>
 <input id="codeSearch" placeholder="Try EK, Dubai, LHR, Pakistan..." oninput="filterCodes()">
-<div id="codeTable"></div>
+<div class="tablewrap" id="codeTable"></div>
 </section>
 
 <section class="card" id="guide">
-<h2>4. Refund &amp; Reissue Guide</h2>
+<div class="label">Tool 04 · After-Sales</div>
+<h2>Refund &amp; Reissue Guide</h2>
 <p class="sub">Checklist before you change or refund a ticket. Exact fees always depend on the fare rules of your ticket.</p>
 <ul>
 <li><strong>Date change (reissue):</strong> check change fee + fare difference, new date seat availability, and whether the ticket must be reissued before the original flight departs.</li>
@@ -103,7 +155,8 @@ footer a{color:#7cc4ff}
 </section>
 
 <section class="card" id="transit">
-<h2>5. Transit Visa Reminder</h2>
+<div class="label">Tool 05 · Layovers</div>
+<h2>Transit Visa Reminder</h2>
 <p class="sub">Layover in another country? Rules depend on your nationality, residence permit, layover length and whether you leave the airport.</p>
 <label for="layover">Layover country / airport</label>
 <input id="layover" placeholder="e.g. UK (London), UAE (Dubai), Qatar (Doha)">
@@ -113,7 +166,8 @@ footer a{color:#7cc4ff}
 </section>
 
 <section class="card" id="timezone">
-<h2>6. Time Zone Helper</h2>
+<div class="label">Tool 06 · Planning</div>
+<h2>Time Zone Helper</h2>
 <p class="sub">Enter UTC offsets, for example Pakistan +5, UAE +4, UK 0 or +1 in summer, New York −4/−5.</p>
 <div class="grid">
 <div><label for="fromOffset">From UTC offset</label><input id="fromOffset" type="number" step="0.5" value="5"></div>
@@ -124,7 +178,8 @@ footer a{color:#7cc4ff}
 <div class="result" id="tzResult">Enter offsets and a time, then press Calculate.</div>
 </section>
 
-<section class="card">
+<section class="card ctacard">
+<div class="label">SA Travel &amp; Visa Consultancy</div>
 <h2>Need a Ticket or Quote?</h2>
 <p class="sub">Talk to our team at SA Travel &amp; Visa Consultancy for worldwide flights, Umrah, visas and travel services.</p>
 <button class="wa" onclick="window.open('https://wa.me/923218084550?text='+encodeURIComponent('Hello SA Travel, I need a flight quote.'),'_blank')">Chat on WhatsApp</button>
@@ -132,8 +187,9 @@ footer a{color:#7cc4ff}
 
 </main>
 <footer>
-<p><strong>SA Global</strong> — Worldwide travel &amp; services · <a href="https://aftablatif.cv">aftablatif.cv</a></p>
-<p>Baggage, refund and transit rules change — always confirm with the airline and official sources.</p>
+<div class="flogo">SA <span>Global</span></div>
+<p>Worldwide travel &amp; services · <a href="https://aftablatif.cv">aftablatif.cv</a> · WhatsApp <a href="https://wa.me/923218084550">+92 321 8084550</a></p>
+<p class="fine">Disclaimer: This free toolkit is for general information only. Baggage allowances shown are typical values, not a guarantee; refund, reissue and transit visa rules change by airline, fare and country. Always confirm the exact rules on your e-ticket, the airline's official policy and official government sources before booking or travelling. This page does not sell tickets or collect passport or payment details.</p>
 </footer>
 
 <script>
@@ -208,9 +264,9 @@ var codes=[
 ["ORD","Chicago O'Hare, USA","Airport"],["MIA","Miami, USA","Airport"],["MAD","Madrid, Spain","Airport"],["FCO","Rome, Italy","Airport"]
 ];
 function renderCodes(list){
-  var html='<table><tr><th>Code</th><th>Name</th><th>Type</th></tr>';
+  var html='<table><thead><tr><th>Code</th><th>Name</th><th>Type</th></tr></thead><tbody>';
   list.forEach(function(c){html+='<tr><td><strong>'+c[0]+'</strong></td><td>'+c[1]+'</td><td>'+c[2]+'</td></tr>';});
-  html+='</table>';
+  html+='</tbody></table>';
   if(!list.length) html='<p class="sub">No match found. Try another code or city.</p>';
   document.getElementById('codeTable').innerHTML=html;
 }
